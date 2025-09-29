@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Personnel</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js"></script>
+  <!-- SheetJS for .xlsx export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Admin — Personnel Records</h1>
+      <div id="admin-auth" class="auth-area"></div>
+    </header>
+
+    <main>
+      <div class="card filter-bar">
+        <input id="searchInput" placeholder="Search by name...">
+        <select id="filterColt">
+          <option value="">All Colts</option>
+          <option>Alpha Colt</option><option>Bravo Colt</option><option>Charlie Colt</option>
+        </select>
+        <button id="refreshBtn" class="btn">Refresh</button>
+        <button id="exportCSV" class="btn">Export CSV</button>
+        <button id="exportXLSX" class="btn">Export XLSX</button>
+      </div>
+
+      <div id="records" class="card">
+        <p>Loading...</p>
+      </div>
+
+      <div id="pagination" style="margin-top:10px;text-align:center"></div>
+    </main>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

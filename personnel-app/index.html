@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personnel Data Entry</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase SDK modules -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Personnel — Add Record</h1>
+      <div id="auth-area" class="auth-area">
+        <!-- Filled by JS: sign-in / user info -->
+      </div>
+    </header>
+
+    <main class="content">
+      <form id="personnelForm" class="card">
+        <h2>New Personnel</h2>
+
+        <div class="form-row"><input id="name" placeholder="Full name" required></div>
+
+        <div class="form-row">
+          <select id="gender" required>
+            <option value="">Select gender</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+          <input id="age" type="number" min="0" placeholder="Age" required>
+        </div>
+
+        <div class="form-row"><input id="address" placeholder="Address" required></div>
+        <div class="form-row"><input id="ethnicity" placeholder="Ethnicity" required></div>
+        <div class="form-row"><input id="religion" placeholder="Religion" required></div>
+
+        <div class="form-row">
+          <select id="colt" required>
+            <option value="">Select Colt</option>
+            <option>Alpha Colt</option>
+            <option>Bravo Colt</option>
+            <option>Charlie Colt</option>
+          </select>
+          <input id="photo" type="file" accept="image/*">
+        </div>
+
+        <div id="preview" class="preview"></div>
+
+        <div class="form-row">
+          <button id="submitBtn" class="btn">Save</button>
+        </div>
+      </form>
+
+      <!-- small notices / toasts -->
+      <div id="toast" class="toast" hidden></div>
+    </main>
+
+    <footer class="app-footer">
+      <a href="admin.html">Go to Admin</a> • <a href="dashboard.html">Dashboard</a>
+    </footer>
+  </div>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>
